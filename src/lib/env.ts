@@ -23,6 +23,7 @@ const serverSchema = z.object({
   SENTRY_AUTH_TOKEN: z.string().optional(),
   CRON_SECRET: z.string().min(16).optional(),
   KOKORO_TTS_URL: z.string().url().optional(),
+  KOKORO_TTS_TOKEN: z.string().trim().min(1).optional(),
   // City billing (Stripe Invoicing); unset = billing off.
   STRIPE_SECRET_KEY: z.string().trim().min(1).optional(),
   STRIPE_WEBHOOK_SECRET: z.string().trim().min(1).optional(),

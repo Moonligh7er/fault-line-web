@@ -65,10 +65,15 @@ export async function POST(req: NextRequest) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
 
+  // Per-app bearer token for the shared Kokoro server; omitted when unset.
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', Accept: 'audio/wav' };
+  const token = process.env.KOKORO_TTS_TOKEN?.trim();
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   try {
     const upstream = await fetch(KOKORO_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'audio/wav' },
+      headers,
       body: JSON.stringify({ text, voice, speed }),
       signal: ctrl.signal,
     });
