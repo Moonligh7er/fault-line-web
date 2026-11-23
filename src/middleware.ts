@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { buildCsp, generateNonce } from '@/lib/csp';
+import { isMutationOriginAllowed } from '@/lib/origin-check';
 
 type CookieToSet = { name: string; value: string; options?: CookieOptions };
 
@@ -19,22 +20,17 @@ export async function middleware(request: NextRequest) {
 
   // --- CSRF / origin check on mutating requests ---
   // Fails closed: a browser always sends Origin on POST/PUT/PATCH/DELETE, so a
-  // missing or foreign Origin is refused. Machine-to-machine endpoints that
-  // authenticate by signature or secret (webhooks, cron, keyed API, Open311)
-  // are exempt.
+  // missing or foreign Origin is refused (except on the mobile app's routes,
+  // see lib/origin-check.ts). Machine-to-machine endpoints that authenticate
+  // by signature or secret (webhooks, cron, keyed API, Open311) are exempt.
   if (MUTATION_METHODS.has(request.method) && !isMachinePath(url.pathname)) {
-    const origin = request.headers.get('origin');
-    const host = request.headers.get('host');
-    const expected = process.env.NEXT_PUBLIC_APP_ORIGIN;
-    let allowed = false;
-    if (origin) {
-      try {
-        const originHost = new URL(origin).host;
-        allowed = (!!expected && originHost === new URL(expected).host) || originHost === host;
-      } catch {
-        allowed = false;
-      }
-    }
+    const allowed = isMutationOriginAllowed({
+      pathname: url.pathname,
+      origin: request.headers.get('origin'),
+      host: request.headers.get('host'),
+      expectedOrigin: process.env.NEXT_PUBLIC_APP_ORIGIN,
+      secFetchSite: request.headers.get('sec-fetch-site'),
+    });
     if (!allowed) return new NextResponse('Forbidden', { status: 403 });
   }
 

@@ -6,7 +6,8 @@ import { checkRateLimit, getRateLimitKey } from '@/lib/rate-limit';
 // to zero when idle, so the first request after a quiet period takes
 // 10–15 s; subsequent requests are sub-second. The upstream URL comes only
 // from KOKORO_TTS_URL; without it read-aloud is off and the client falls
-// back to the browser's own speech.
+// back to the browser's own speech. The Fault Line mobile app calls this
+// route too (no Origin header; middleware admits that for this path only).
 
 const KOKORO_ENDPOINT = process.env.KOKORO_TTS_URL?.trim() || null;
 
