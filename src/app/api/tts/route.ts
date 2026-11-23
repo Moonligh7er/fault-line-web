@@ -106,18 +106,8 @@ export async function POST(req: NextRequest) {
 }
 
 // Lightweight GET — proxy the Kokoro health endpoint.
+// Reports whether read-aloud is configured. It deliberately doesn't call the Modal health
+// endpoint: that would start a GPU container (billed for minutes) on every unauthenticated GET.
 export async function GET() {
-  if (!KOKORO_ENDPOINT) return NextResponse.json({ ok: false }, { status: 503 });
-  try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 5000);
-    const res = await fetch(
-      KOKORO_ENDPOINT.replace('-tts.modal.run', '-health.modal.run'),
-      { signal: ctrl.signal },
-    );
-    clearTimeout(t);
-    return NextResponse.json({ ok: res.ok }, { status: res.ok ? 200 : 503 });
-  } catch {
-    return NextResponse.json({ ok: false }, { status: 503 });
-  }
+  return NextResponse.json({ ok: Boolean(KOKORO_ENDPOINT) }, { status: KOKORO_ENDPOINT ? 200 : 503 });
 }
