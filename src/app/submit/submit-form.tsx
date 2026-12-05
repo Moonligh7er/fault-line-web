@@ -106,7 +106,7 @@ export default function SubmitForm() {
       </div>
 
       <div className="form-row">
-        <label>Location</label>
+        <span className="label-text" id="location-label">Location</span>
         {geo.kind === 'idle' && (
           <button
             type="button"

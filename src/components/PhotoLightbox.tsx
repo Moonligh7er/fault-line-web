@@ -75,6 +75,9 @@ export default function PhotoLightbox({ photos }: Props) {
       </div>
 
       {openIdx !== null && photos[openIdx] && (
+        // Clicking the backdrop is a pointer shortcut; keyboard users close with Escape
+        // (keydown listener above) or the labelled Close button.
+        // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
         <div
           role="dialog"
           aria-modal="true"
@@ -166,7 +169,8 @@ export default function PhotoLightbox({ photos }: Props) {
               </button>
             </>
           )}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {/* Stops a click on the photo from reaching the backdrop's close handler; not a control. */}
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
           <img
             src={photos[openIdx].url}
             alt={photos[openIdx].alt}

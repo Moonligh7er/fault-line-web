@@ -1,6 +1,14 @@
 {
-  "extends": ["next/core-web-vitals", "next/typescript", "plugin:security/recommended-legacy"],
-  "plugins": ["security"],
+  "extends": [
+    "next/core-web-vitals",
+    "next/typescript",
+    "plugin:jsx-a11y/recommended",
+    "plugin:security/recommended-legacy"
+  ],
+  "plugins": [
+    "security",
+    "jsx-a11y"
+  ],
   "rules": {
     "no-eval": "error",
     "no-implied-eval": "error",
@@ -9,7 +17,12 @@
     "react/no-danger": "error",
     "react/no-danger-with-children": "error",
     "@typescript-eslint/no-explicit-any": "error",
-    "@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_"
+      }
+    ],
     "security/detect-object-injection": "off",
     "security/detect-non-literal-fs-filename": "error",
     "security/detect-non-literal-regexp": "warn",

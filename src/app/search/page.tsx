@@ -100,11 +100,12 @@ export default async function SearchPage({
           <input
             type="search"
             name="q"
+            aria-label="Keyword"
             placeholder="Keyword"
             defaultValue={q ?? ''}
             maxLength={100}
           />
-          <select name="category" defaultValue={category ?? ''}>
+          <select name="category" aria-label="Category" defaultValue={category ?? ''}>
             <option value="">All categories</option>
             {CATEGORIES.map((c) => (
               <option key={c.key} value={c.key}>
@@ -112,7 +113,7 @@ export default async function SearchPage({
               </option>
             ))}
           </select>
-          <select name="status" defaultValue={status ?? ''}>
+          <select name="status" aria-label="Status" defaultValue={status ?? ''}>
             <option value="">Any status</option>
             {[...ALLOWED_STATUSES].map((s) => (
               <option key={s} value={s}>

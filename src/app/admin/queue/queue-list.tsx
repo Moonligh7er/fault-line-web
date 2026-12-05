@@ -87,7 +87,7 @@ function QueueItem({ row, onResolved }: { row: QueueRow; onResolved: () => void 
             <div
               className="mono"
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 color: 'var(--steel-light)',
                 letterSpacing: '2px',
                 textTransform: 'uppercase',
@@ -106,7 +106,7 @@ function QueueItem({ row, onResolved }: { row: QueueRow; onResolved: () => void 
               background: 'var(--signal-red)',
               color: 'var(--tile)',
               fontFamily: 'var(--ff-ui)',
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: '2px',
               textTransform: 'uppercase',
@@ -137,7 +137,7 @@ function QueueItem({ row, onResolved }: { row: QueueRow; onResolved: () => void 
         </dl>
 
         <div style={{ marginTop: 20 }}>
-          <label style={{ color: 'var(--amber)' }}>Subject</label>
+          <label htmlFor={`subject-${row.id}`} style={{ color: 'var(--amber)' }}>Subject</label>
           <div
             style={{
               display: 'flex',
@@ -145,7 +145,7 @@ function QueueItem({ row, onResolved }: { row: QueueRow; onResolved: () => void 
               marginTop: 4,
             }}
           >
-            <input readOnly value={row.subject} style={{ flex: 1 }} />
+            <input id={`subject-${row.id}`} readOnly value={row.subject} style={{ flex: 1 }} />
             <button
               type="button"
               className="btn btn-outline"
@@ -158,8 +158,9 @@ function QueueItem({ row, onResolved }: { row: QueueRow; onResolved: () => void 
         </div>
 
         <div style={{ marginTop: 18 }}>
-          <label style={{ color: 'var(--amber)' }}>Body</label>
+          <label htmlFor={`body-${row.id}`} style={{ color: 'var(--amber)' }}>Body</label>
           <textarea
+            id={`body-${row.id}`}
             readOnly
             value={row.body}
             rows={10}
@@ -223,7 +224,7 @@ function Field({ label, value }: { label: string; value: string }) {
     <div>
       <dt
         style={{
-          fontSize: 10,
+          fontSize: 12,
           color: 'var(--steel-light)',
           letterSpacing: '1.8px',
           textTransform: 'uppercase',

@@ -79,7 +79,7 @@ export default async function DashboardPage() {
             Recent reports{' '}
             <span
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 color: 'var(--success)',
                 fontWeight: 500,
                 marginLeft: 8,

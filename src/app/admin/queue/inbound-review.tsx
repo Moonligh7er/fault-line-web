@@ -102,7 +102,7 @@ function InboundItem({ row, onDone }: { row: InboundRow; onDone: () => void }) {
 
   return (
     <article className="card">
-      <div className="mono" style={{ fontSize: 11, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--steel-light)' }}>
+      <div className="mono" style={{ fontSize: 12, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--steel-light)' }}>
         {row.ref ?? 'no tag'} · {row.matched ? 'matched' : 'UNMATCHED'} · from {row.from ?? '?'} ·{' '}
         {new Date(row.receivedAt).toLocaleString()}
       </div>

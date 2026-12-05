@@ -64,8 +64,9 @@ export default async function RootLayout({
       </head>
       <body>
         <header className="site-header">
-          <Link href="/" className="brand" aria-label="Fault Line beta, home">
-            Fault<span className="brand-slash" aria-hidden="true" /><span>Line</span>
+          {/* Name comes from the visible text (WCAG 2.5.3); the hidden space makes it read "Fault Line". */}
+          <Link href="/" className="brand">
+            Fault<span className="sr-only"> </span><span className="brand-slash" aria-hidden="true" /><span>Line</span>
             <BetaBadge />
           </Link>
           <nav aria-label="Main">
@@ -118,6 +119,7 @@ export default async function RootLayout({
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
             <Link href="/feedback">Feedback</Link>
+            <Link href="/accessibility">Accessibility</Link>
             <a href="https://fault-line.dev" rel="noopener">Marketing site</a>
             <a href="https://fault-line.dev/methodology.html" rel="noopener">Grading methodology</a>
             <a href="https://fault-line.dev/cities.html" rel="noopener">For cities</a>

@@ -33,7 +33,7 @@ export function AutoSendToggle({ enabled }: { enabled: boolean }) {
   return (
     <div className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginBottom: 24 }}>
       <div>
-        <div className="mono" style={{ fontSize: 11, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--steel-light)' }}>
+        <div className="mono" style={{ fontSize: 12, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--steel-light)' }}>
           Outbound review
         </div>
         <div style={{ fontSize: 18, fontWeight: 700, marginTop: 4 }}>
@@ -73,7 +73,7 @@ export function SandboxToggle({ enabled }: { enabled: boolean }) {
       }}
     >
       <div>
-        <div className="mono" style={{ fontSize: 11, letterSpacing: '2px', textTransform: 'uppercase', color: on ? 'var(--amber)' : 'var(--steel-light)' }}>
+        <div className="mono" style={{ fontSize: 12, letterSpacing: '2px', textTransform: 'uppercase', color: on ? 'var(--amber)' : 'var(--steel-light)' }}>
           Sandbox mode
         </div>
         <div style={{ fontSize: 18, fontWeight: 700, marginTop: 4 }}>
@@ -129,7 +129,7 @@ function OutboundItem({ row, onDone }: { row: OutboundRow; onDone: () => void })
 
   return (
     <article className="card">
-      <div className="mono" style={{ fontSize: 11, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--steel-light)' }}>
+      <div className="mono" style={{ fontSize: 12, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--steel-light)' }}>
         {row.ref} · {row.kind === 'cluster_escalation' ? 'Cluster escalation' : 'Single report'} · {row.authorityName}
       </div>
       <h3 style={{ fontSize: 18, fontWeight: 800, margin: '6px 0' }}>[{row.ref}] {row.subject}</h3>

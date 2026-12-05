@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}/map`, lastModified: now, priority: 0.9 },
     { url: `${origin}/about`, lastModified: now, priority: 0.7 },
     { url: `${origin}/privacy`, lastModified: now, priority: 0.5 },
+    { url: `${origin}/accessibility`, lastModified: now, priority: 0.3 },
     { url: `${origin}/terms`, lastModified: now, priority: 0.5 },
   ];
 }
