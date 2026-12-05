@@ -8,6 +8,7 @@ import type { ReportRow } from '@/lib/types';
 import { REPORT_COLUMNS } from '@/lib/report-columns';
 import { isLetterSupported } from '@/lib/legal';
 import VoteButtons from './vote-buttons';
+import ContentReportButton from './content-report-button';
 import ShareButton from '@/components/ShareButton';
 import PhotoLightbox from '@/components/PhotoLightbox';
 
@@ -180,6 +181,7 @@ export default async function ReportDetailPage({ params }: PageProps) {
             </Link>
           </>
         )}
+        <ContentReportButton reportId={report.id} />
       </section>
     </article>
   );

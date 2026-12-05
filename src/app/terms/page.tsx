@@ -47,6 +47,7 @@ export default function TermsPage() {
           <li><strong>Appropriate content:</strong> Do not upload offensive, illegal, or irrelevant photos, videos, or descriptions.</li>
           <li><strong>No spam:</strong> Do not submit duplicate or frivolous reports to game the system.</li>
           <li><strong>No abuse:</strong> Do not harass other users or authorities.</li>
+          <li><strong>Flagging content:</strong> Anyone can flag a public report that breaks these rules with the &ldquo;Report a problem with this post&rdquo; button on that report.</li>
           <li><strong>Legal compliance:</strong> Follow all applicable local, state, and federal laws.</li>
           <li><strong>Legal tools:</strong> Demand letters and claim packages are informational templates, not legal advice. Consult an attorney for legal matters.</li>
         </ul>
