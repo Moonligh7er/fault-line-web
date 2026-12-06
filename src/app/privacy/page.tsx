@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -73,6 +74,7 @@ export default function PrivacyPage() {
           <li><strong>Government authorities:</strong> Aggregated, anonymized report data during escalation. Your identity is never included.</li>
           <li><strong>Public dashboards:</strong> Infrastructure health scores and aggregate statistics. No individual user data exposed.</li>
           <li><strong>Crash reporting:</strong> Anonymized crash data with Sentry.</li>
+          <li><strong>Forms:</strong> Messages you send through our feedback and accessibility forms, and flags on reports, go to Formspree, which delivers them to us. They include what you type and, if you give it, your email address so we can reply.</li>
           <li><strong>Sign-in security check:</strong> When you sign in, Cloudflare Turnstile checks that you&apos;re not a bot. Cloudflare receives your IP address and basic browser or device information for this check only.</li>
           <li><strong>Ad networks:</strong> Standard ad requests to Google AdMob/AdSense. No personal data shared.</li>
           <li><strong>Legal:</strong> If required by law or to protect safety.</li>
@@ -113,10 +115,10 @@ export default function PrivacyPage() {
         <h2 style={S.h2}>7. Your rights</h2>
         <ul style={S.ul}>
           <li><strong>Access:</strong> View all your reports and profile data in the app.</li>
-          <li><strong>Delete:</strong> Request deletion of your account and all associated data.</li>
+          <li><strong>Delete:</strong> Delete your account and all associated data in the app (Profile → Delete account), or ask us to through the <Link href="/feedback">feedback page</Link>.</li>
           <li><strong>Anonymous reporting:</strong> Use the app without creating an account.</li>
           <li><strong>Opt-out:</strong> Deny tracking prompts. Disable proximity alerts in settings.</li>
-          <li><strong>Data portability:</strong> Request an export of your data.</li>
+          <li><strong>Data portability:</strong> Request an export of your data through the <Link href="/feedback">feedback page</Link>.</li>
         </ul>
       </section>
 
@@ -139,7 +141,7 @@ export default function PrivacyPage() {
         <h2 style={S.h2}>10. Contact</h2>
         <p style={S.p}>
           For privacy questions or data deletion requests:<br />
-          <a href="mailto:owner@example.com">owner@example.com</a>
+          <Link href="/feedback">Send us a message</Link>
           <br />
           <span style={{ color: 'var(--text-muted)', fontSize: 14 }}>
             Michael Wylde &middot; Moonlit Social Labs

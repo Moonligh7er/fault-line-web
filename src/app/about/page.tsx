@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import BetaBadge from '@/components/BetaBadge';
 
 export const metadata: Metadata = {
@@ -114,7 +115,7 @@ export default function AboutPage() {
       <div style={s.contact}>
         <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>Contact</h2>
         <p style={{ ...s.p, marginBottom: 8 }}>
-          All inquiries: <a href="mailto:owner@example.com">owner@example.com</a>
+          All inquiries: <Link href="/feedback">send us a message</Link>
         </p>
         <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>
           Michael Wylde &middot; Moonlit Social Labs

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -152,7 +153,7 @@ export default function TermsPage() {
         <h2 style={S.h2}>13. Contact</h2>
         <p style={S.p}>
           Questions about these terms:<br />
-          <a href="mailto:owner@example.com">owner@example.com</a>
+          <Link href="/feedback">Send us a message</Link>
           <br />
           <span style={{ color: 'var(--text-muted)', fontSize: 14 }}>
             Michael Wylde &middot; Moonlit Social Labs
