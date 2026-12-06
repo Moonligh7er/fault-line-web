@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { isAdmin } from '@/lib/admin';
+import { requireAdminPage } from '@/lib/admin';
 import KeyManager, { type KeyRow } from './key-manager';
 
 export const metadata = {
@@ -15,7 +15,7 @@ export default async function ApiKeysPage() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect('/login?next=/admin/api-keys');
-  if (!(await isAdmin(supabase))) redirect('/');
+  await requireAdminPage(supabase, '/admin/api-keys');
 
   // Column-level grant: the key hash is never readable, even by admins.
   const { data } = await supabase

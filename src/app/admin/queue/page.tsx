@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { isAdmin } from '@/lib/admin';
+import { requireAdminPage } from '@/lib/admin';
 import QueueList, { type QueueRow } from './queue-list';
 import { AutoSendToggle, OutboundReviewList, SandboxToggle, type OutboundRow } from './outbound-review';
 import { InboundReviewList, ReplySettings, type InboundRow } from './inbound-review';
@@ -19,7 +19,7 @@ export default async function EscalationQueuePage() {
   } = await supabase.auth.getUser();
 
   if (!user) redirect('/login?next=/admin/queue');
-  if (!(await isAdmin(supabase))) redirect('/');
+  await requireAdminPage(supabase, '/admin/queue');
 
   // Outbound review queue (migration 025). RLS lets only admins read these.
   const [{ data: settingsRows }, { data: pendingRaw }, { data: recentRaw }, { data: inboundRaw }] = await Promise.all([

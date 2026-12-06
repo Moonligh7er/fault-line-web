@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useSearchParams } from 'next/navigation';
+import Turnstile from '@/components/Turnstile';
 import { sendMagicLink } from './actions';
 
 export default function LoginForm() {
@@ -9,6 +10,9 @@ export default function LoginForm() {
   const next = searchParams.get('next') ?? '/';
   const [email, setEmail] = useState('');
   const [pending, startTransition] = useTransition();
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  // A Turnstile token works once; a new key renders a fresh widget.
+  const [captchaKey, setCaptchaKey] = useState(0);
   const [state, setState] = useState<
     { kind: 'idle' } | { kind: 'sent' } | { kind: 'error'; message: string }
   >({ kind: 'idle' });
@@ -16,11 +20,13 @@ export default function LoginForm() {
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     startTransition(async () => {
-      const result = await sendMagicLink({ email, next });
+      const result = await sendMagicLink({ email, next, captchaToken: captchaToken ?? '' });
       if (result.ok) {
         setState({ kind: 'sent' });
       } else {
         setState({ kind: 'error', message: result.error });
+        setCaptchaToken(null);
+        setCaptchaKey((k) => k + 1);
       }
     });
   }
@@ -54,8 +60,9 @@ export default function LoginForm() {
           disabled={pending}
         />
       </div>
-      {state.kind === 'error' && <p className="error">{state.message}</p>}
-      <button type="submit" className="btn btn-primary" disabled={pending || !email}>
+      <Turnstile key={captchaKey} action="login" onToken={setCaptchaToken} />
+      {state.kind === 'error' && <p className="error" role="alert">{state.message}</p>}
+      <button type="submit" className="btn btn-primary" disabled={pending || !email || !captchaToken}>
         {pending ? 'Sending…' : 'Send magic link'}
       </button>
     </form>

@@ -19,7 +19,7 @@ export default function PrivacyPage() {
     <article style={{ maxWidth: 720, margin: '0 auto' }}>
       <h1 style={{ fontSize: 32, fontWeight: 900, marginBottom: 4 }}>Privacy Policy</h1>
       <p style={{ color: 'var(--text-muted)', marginBottom: 28, fontSize: 14 }}>
-        Last updated: March 2026
+        Last updated: December 2026
       </p>
 
       <p style={S.p}>
@@ -73,6 +73,7 @@ export default function PrivacyPage() {
           <li><strong>Government authorities:</strong> Aggregated, anonymized report data during escalation. Your identity is never included.</li>
           <li><strong>Public dashboards:</strong> Infrastructure health scores and aggregate statistics. No individual user data exposed.</li>
           <li><strong>Crash reporting:</strong> Anonymized crash data with Sentry.</li>
+          <li><strong>Sign-in security check:</strong> When you sign in, Cloudflare Turnstile checks that you&apos;re not a bot. Cloudflare receives your IP address and basic browser or device information for this check only.</li>
           <li><strong>Ad networks:</strong> Standard ad requests to Google AdMob/AdSense. No personal data shared.</li>
           <li><strong>Legal:</strong> If required by law or to protect safety.</li>
         </ul>

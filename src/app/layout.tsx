@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
 import Link from 'next/link';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { isAdmin as checkAdmin } from '@/lib/admin';
+import { getAdminStatus } from '@/lib/admin';
 import './globals.css';
 import BetaBadge from '@/components/BetaBadge';
 import Analytics from '@/components/Analytics';
@@ -50,7 +50,8 @@ export default async function RootLayout({
     data: { user },
   } = await supabase.auth.getUser();
   const isSignedIn = Boolean(user);
-  const isAdmin = isSignedIn && (await checkAdmin(supabase));
+  const adminStatus = isSignedIn ? await getAdminStatus(supabase) : 'none';
+  const isAdmin = adminStatus === 'admin';
   // City staff see their portal; invites are claimed on first visit to /portal.
   const { count: cityCount } = isSignedIn
     ? await supabase.from('city_members').select('city_account_id', { count: 'exact', head: true }).eq('user_id', user!.id)
@@ -82,6 +83,7 @@ export default async function RootLayout({
             {(cityCount ?? 0) > 0 && <Link href="/portal">City portal</Link>}
             {isAdmin && <Link href="/admin/queue">Queue</Link>}
             {isAdmin && <Link href="/admin/cities">Cities</Link>}
+            {adminStatus === 'needs_mfa' && <Link href="/admin/mfa">Admin</Link>}
             {isSignedIn ? (
               <>
                 <Link href="/profile">Profile</Link>

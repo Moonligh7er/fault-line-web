@@ -1,3 +1,5 @@
+import { TURNSTILE_ORIGIN } from './turnstile';
+
 // Our Supabase project only (REST, storage, realtime), never *.supabase.co.
 export const SUPABASE_ORIGIN = 'https://dzewklljiksyivsfpunt.supabase.co';
 const SUPABASE_WS_ORIGIN = 'wss://dzewklljiksyivsfpunt.supabase.co';
@@ -32,6 +34,8 @@ export function buildCsp({ nonce, isDev, embeddable = false }: BuildCspOptions):
     // GA4
     'https://www.googletagmanager.com',
     'https://www.google-analytics.com',
+    // Cloudflare Turnstile (sign-in CAPTCHA)
+    TURNSTILE_ORIGIN,
   ];
 
   if (isDev) {
@@ -66,7 +70,7 @@ export function buildCsp({ nonce, isDev, embeddable = false }: BuildCspOptions):
     `base-uri 'self'`,
     `form-action 'self'`,
     embeddable ? `frame-ancestors *` : `frame-ancestors 'none'`,
-    `frame-src 'none'`,
+    `frame-src ${TURNSTILE_ORIGIN}`,
     `worker-src 'self' blob:`,
     `manifest-src 'self'`,
     `upgrade-insecure-requests`,

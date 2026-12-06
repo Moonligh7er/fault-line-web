@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { isAdmin } from '@/lib/admin';
+import { requireAdminPage } from '@/lib/admin';
 import { TIERS, cityPriceCents, formatDate, formatUsd, type CityAccount } from '@/lib/city';
 import { CreateCityForm, CityRowControls } from './city-forms';
 
@@ -14,7 +14,7 @@ export default async function AdminCitiesPage() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect('/login?next=/admin/cities');
-  if (!(await isAdmin(supabase))) redirect('/');
+  await requireAdminPage(supabase, '/admin/cities');
 
   const [{ data: cities }, { data: invites }] = await Promise.all([
     supabase.from('city_accounts').select('*').order('created_at', { ascending: false }).returns<CityAccount[]>(),

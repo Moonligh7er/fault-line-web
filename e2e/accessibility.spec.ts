@@ -8,6 +8,9 @@ const ROUTES = ['/', '/map', '/search', '/submit', '/feedback', '/accessibility'
 
 for (const route of ROUTES) {
   test(`no WCAG A/AA violations on ${route}`, async ({ page }) => {
+    // Cloudflare's CAPTCHA (sign-in) is their code in a frame axe hangs on;
+    // block it so the scan covers our own markup.
+    await page.route('https://challenges.cloudflare.com/**', (r) => r.abort());
     await page.goto(route);
     await page.waitForLoadState('networkidle').catch(() => {});
     const results = await new AxeBuilder({ page })
