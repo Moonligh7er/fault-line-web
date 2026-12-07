@@ -13,7 +13,7 @@ function isMachinePath(pathname: string): boolean {
   return MACHINE_PREFIXES.some((p) => pathname.startsWith(p));
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const url = request.nextUrl;
   const isDev = process.env.NODE_ENV !== 'production';
   const nonce = generateNonce();

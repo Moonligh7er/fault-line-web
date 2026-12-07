@@ -9,5 +9,5 @@ export async function register() {
   }
 }
 
-// Next.js 15 looks for `onRequestError`; Sentry v8 exports it as `captureRequestError`
+// Next.js looks for `onRequestError`; Sentry exports it as `captureRequestError`
 export { captureRequestError as onRequestError } from '@sentry/nextjs';

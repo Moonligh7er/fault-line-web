@@ -1,4 +1,4 @@
-// CSRF / origin check for mutating requests (used by middleware.ts).
+// CSRF / origin check for mutating requests (used by proxy.ts, formerly middleware.ts).
 //
 // Fails closed: a browser always sends Origin on POST/PUT/PATCH/DELETE, so a
 // foreign Origin is refused, and so is a missing one — except on the few

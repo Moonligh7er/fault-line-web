@@ -48,7 +48,9 @@ export default function Turnstile({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const cb = useRef(onToken);
-  cb.current = onToken;
+  useEffect(() => {
+    cb.current = onToken;
+  }, [onToken]);
 
   useEffect(() => {
     let id: string | null = null;

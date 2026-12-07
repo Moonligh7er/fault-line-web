@@ -22,6 +22,8 @@ export default function HeroRotator() {
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Runs once after hydration: the server can't know the motion setting.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setStep(reduce ? FINAL : 0);
   }, []);
 

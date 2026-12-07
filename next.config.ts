@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 
 // Supabase project host: images and CSP are pinned to it, not *.supabase.co.
 const SUPABASE_HOST = 'dzewklljiksyivsfpunt.supabase.co';
@@ -118,7 +118,9 @@ export default process.env.SENTRY_AUTH_TOKEN
       project: process.env.SENTRY_PROJECT,
       silent: !process.env.CI,
       tunnelRoute: '/monitoring',
-      disableLogger: true,
-      automaticVercelMonitors: true,
+      webpack: {
+        treeshake: { removeDebugLogging: true },
+        automaticVercelMonitors: true,
+      },
     })
   : config;

@@ -21,6 +21,7 @@ export default function Analytics({ gaId, nonce }: Props) {
   // Set during render too: Next pushes the new URL (which GA turns into a
   // page_view) before effects run.
   if (typeof window !== 'undefined') {
+    // eslint-disable-next-line react-hooks/immutability -- deliberate, see above
     (window as unknown as Record<string, unknown>)[`ga-disable-${gaId}`] = excluded;
   }
   useEffect(() => {

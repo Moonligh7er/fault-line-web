@@ -58,3 +58,6 @@ next-env.d.ts
 
 .vercel
 .internal/.dry-run-tree.txt
+
+# Written by `next dev` (Next 16 agent rules); tooling, not app code.
+AGENTS.md

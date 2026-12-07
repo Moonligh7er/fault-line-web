@@ -17,7 +17,9 @@ export default async function CityPortalLayout({ children, params }: { children:
   ] as const;
   const pilotDaysLeft =
     city.status === 'pilot' && city.pilot_ends_at
-      ? Math.ceil((new Date(city.pilot_ends_at).getTime() - Date.now()) / 86_400_000)
+      ? // Server component, rendered per request: reading the clock here is fine.
+        // eslint-disable-next-line react-hooks/purity
+        Math.ceil((new Date(city.pilot_ends_at).getTime() - Date.now()) / 86_400_000)
       : null;
 
   return (

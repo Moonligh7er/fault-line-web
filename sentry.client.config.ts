@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/nextjs';
-import { scrubBreadcrumb } from './src/lib/sentry-scrub';
+import { scrubBreadcrumb, SENTRY_DATA_COLLECTION } from './src/lib/sentry-scrub';
 
 const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
 
@@ -12,7 +12,7 @@ if (dsn) {
     replaysSessionSampleRate: 0,
     replaysOnErrorSampleRate: 0,
     // Send structured error IDs to the user (shown on error page)
-    sendDefaultPii: false,
+    dataCollection: SENTRY_DATA_COLLECTION,
     environment: process.env.NODE_ENV,
     // Strip URLs that could leak tokens
     beforeSend(event) {

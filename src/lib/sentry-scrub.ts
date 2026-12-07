@@ -42,3 +42,19 @@ export function scrubBreadcrumb(crumb: Breadcrumb): Breadcrumb {
   }
   return crumb;
 }
+
+// Sentry 11 replaced `sendDefaultPii: false` with per-category settings whose
+// defaults collect user info, cookies, headers, query strings and bodies.
+// Every category is off; the scrubbers above stay as a second line.
+export const SENTRY_DATA_COLLECTION = {
+  userInfo: false,
+  cookies: false,
+  httpHeaders: false,
+  httpBodies: [],
+  urlQueryParams: false,
+  graphQL: { document: false, variables: false },
+  genAI: { inputs: false, outputs: false },
+  mcp: { inputs: false, outputs: false },
+  databaseQueryData: false,
+  queues: false,
+} satisfies Record<string, unknown>;
