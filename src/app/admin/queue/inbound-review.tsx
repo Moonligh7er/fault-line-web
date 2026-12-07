@@ -55,7 +55,7 @@ export function ReplySettings({ autoApply, replyTo }: { autoApply: boolean; repl
         <input
           value={address}
           onChange={(e) => setAddress(e.target.value)}
-          placeholder="Reply-To for outbound email, e.g. replies@replies.fault-line.dev"
+          placeholder="Reply-To for outbound email, e.g. replies@reply.fault-line.dev"
           style={{ flex: '1 1 280px' }}
           disabled={pending}
         />

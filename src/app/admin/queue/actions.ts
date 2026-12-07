@@ -81,7 +81,7 @@ export async function setAutoApplyReplies(enabled: boolean): Promise<Result> {
   return { ok: true };
 }
 
-/** Reply-To for outbound email (e.g. replies@replies.fault-line.dev); empty clears it. */
+/** Reply-To for outbound email (e.g. replies@reply.fault-line.dev); empty clears it. */
 export async function setReplyTo(address: string): Promise<Result> {
   const value = address.trim().toLowerCase();
   if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return { ok: false, error: 'Not an email address' };
