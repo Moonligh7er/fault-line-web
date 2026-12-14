@@ -64,3 +64,27 @@ AGENTS.md
 
 # Deferred work: the owner's own list, never committed
 DEFERRED.md
+
+# Final Checks baseline (2026-12-14): working notes, AI assistant
+# files, owner pages and build/signing artifacts never get tracked
+TODO.md
+NOTES.md
+CLAUDE.md
+GEMINI.md
+.claude/
+.cursor/
+.cursorrules
+.windsurf/
+owner/
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+keystore.properties
+*.mobileprovision
+/dist/
+*.log
+.netlify/
+.turbo/
+desktop.ini
