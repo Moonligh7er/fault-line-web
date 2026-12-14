@@ -107,8 +107,7 @@ export default function AccessibilityPage() {
 
       <h2 style={S.h2}>Tell us about a barrier</h2>
       <p style={S.p}>
-        If something stops you from using Fault Line, please tell us. We read every message and try to reply within
-        2 to 5 business days, though we can&apos;t promise it. If you need something in another format, ask here too. For anything else, use the{' '}
+        If something stops you from using Fault Line, please tell us. Every message is read by a real person. If you need something in another format, ask here too. For anything else, use the{' '}
         <Link href="/feedback">feedback page</Link>.
       </p>
       <AccessibilityForm />
