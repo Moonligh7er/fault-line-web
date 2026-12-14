@@ -61,3 +61,6 @@ next-env.d.ts
 
 # Written by `next dev` (Next 16 agent rules); tooling, not app code.
 AGENTS.md
+
+# Deferred work: the owner's own list, never committed
+DEFERRED.md
