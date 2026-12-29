@@ -106,8 +106,10 @@ export default function PrivacyPage() {
       <section style={S.section}>
         <h2 style={S.h2}>6. Anonymous reports</h2>
         <p style={S.p}>
-          You can submit reports without creating an account. Anonymous reports are never
-          linked to any user profile &mdash; not even in our database.
+          You can submit reports without creating an account, and those are not linked to
+          anyone. If you are signed in and choose to report anonymously, your name is never
+          shown, but we keep a private link to your account so you can manage the report.
+          Deleting your account removes that link.
         </p>
       </section>
 
@@ -115,7 +117,7 @@ export default function PrivacyPage() {
         <h2 style={S.h2}>7. Your rights</h2>
         <ul style={S.ul}>
           <li><strong>Access:</strong> View all your reports and profile data in the app.</li>
-          <li><strong>Delete:</strong> Delete your account and all associated data in the app (Profile → Delete account), or ask us to through the <Link href="/feedback">feedback page</Link>.</li>
+          <li><strong>Delete:</strong> Delete your account in the app (Profile → Delete my account) or through the <a href="https://fault-line.dev/delete-account.html">account deletion page</a>, which works without the app. Reports you filed stay public without your name or photos.</li>
           <li><strong>Anonymous reporting:</strong> Use the app without creating an account.</li>
           <li><strong>Opt-out:</strong> Deny tracking prompts. Disable proximity alerts in settings.</li>
           <li><strong>Data portability:</strong> Request an export of your data through the <Link href="/feedback">feedback page</Link>.</li>
@@ -140,7 +142,8 @@ export default function PrivacyPage() {
       <section style={S.section}>
         <h2 style={S.h2}>10. Contact</h2>
         <p style={S.p}>
-          For privacy questions or data deletion requests:<br />
+          To delete your account: <a href="https://fault-line.dev/delete-account.html">account deletion page</a><br />
+          For privacy questions:<br />
           <Link href="/feedback">Send us a message</Link>
           <br />
           <span style={{ color: 'var(--text-muted)', fontSize: 14 }}>
